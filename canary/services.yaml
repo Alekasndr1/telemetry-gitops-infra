@@ -1,0 +1,38 @@
+# Селекторы дополняются контроллером Argo Rollouts меткой rollouts-pod-template-hash.
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry-stable
+  namespace: gitops06-canary
+  labels:
+    app: telemetry
+    org.bstu.course: RSIOT
+    org.bstu.variant: "06"
+    org.bstu.slug: 230237-v06
+spec:
+  type: ClusterIP
+  selector:
+    app: telemetry
+  ports:
+    - name: http
+      port: 8086
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: telemetry-canary
+  namespace: gitops06-canary
+  labels:
+    app: telemetry
+    org.bstu.course: RSIOT
+    org.bstu.variant: "06"
+    org.bstu.slug: 230237-v06
+spec:
+  type: ClusterIP
+  selector:
+    app: telemetry
+  ports:
+    - name: http
+      port: 8086
+      targetPort: http

@@ -1,0 +1,21 @@
+# Проверка Pull Request правилами из рабочего репозитория до слияния.
+name: verify
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  conftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Alekasndr1/telemetry-gitops
+          path: .source
+      - uses: ./.source/.github/actions/setup-conftest
+      - run: conftest test canary/ --policy .source/policy/manifests
